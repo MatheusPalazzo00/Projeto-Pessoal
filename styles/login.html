@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/styles/cadastro.css" />
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="header-inner-content">
+            <h1 class="logo">BLUE<span>STORE</span></h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Login</h2>
+        <form id="loginForm" action="processar_login.php" method="post">
+            <input type="text" id="usuario" name="usuario" placeholder="E-mail ou Nome de usuário" required>
+            <input type="password" id="senha" name="senha" placeholder="Senha" required>
+            <input type="submit" value="Login">
+        </form>
+        <div id="loginErro" style="display: none; color: red;">
+            <p>Erro ao tentar fazer login. Verifique suas credenciais.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Previne o comportamento padrão de submit
+
+            // Aqui você faria a validação e envio dos dados para o servidor para autenticação
+            // Neste exemplo, vamos simular um login de sucesso após 1 segundo
+            setTimeout(function() {
+                // Simulação de login bem-sucedido
+                var loginSucesso = true; // Simula que o login foi bem-sucedido (verdadeiro ou falso)
+
+                if (loginSucesso) {
+                    // Redirecionamento para a página de index.html
+                    window.location.href = 'index.html';
+                } else {
+                    // Exibição de mensagem de erro (simulado)
+                    document.getElementById('loginErro').style.display = 'block';
+                }
+            }, 1000); // 1000 milissegundos = 1 segundo (tempo simulado de autenticação)
+        });
+    </script>
+</body>
+</html>

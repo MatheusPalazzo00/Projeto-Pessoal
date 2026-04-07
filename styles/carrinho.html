@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compra</title>
+    <link rel="stylesheet" href="carrinho.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'rel='stylesheet'>
+</head>
+<body>
+    <div class="navbar">
+        <div class="header-inner-content">
+            <h1 class="logo">BLUE<span>STORE</span></h1>
+            <nav>
+                <ul>
+                    <li data-url="index.html">Home</li>
+                    <li><a href="index.html#produtos">Produtos</a> </li>                    
+                    <li><a href="index.html#sobre">Sobre</a> </li>
+                </ul>
+            </nav>
+            <div class="nav-icon-container">
+                <a href="cart.html"><img src="/images/cart.png"></a>
+                <img src="/images/menu.png" class="menu-button"/>
+            </div>
+        
+        </div>
+    </div>
+
+    <main>
+        <div class="page-title">Seu Carrinho</div>
+        <div class="content">
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto </th>
+                            <th>Preço </th>
+                            <th>Quantidade </th>
+                            <th>Total </th>
+                            <th>-</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="qty">
+                                    <button><i class='bx bx-minus'></i></button>
+                                    <span>1</span>
+                                    <button><i class='bx bx-plus'></i></button>
+                                </div>
+                            </td>
+                            <td>R$ 1000</td>
+                            <td>
+                                <button class="remove"><i class='bx bx-x'></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <aside>
+                <div class="box">
+                    <header>Resumo da Compra</header>
+                    <div class="info">
+                        <div><span>Frete</span><span>Gratuito</span></div>
+                        <div>
+                            <button>
+                                Obrigado, volte sempre.
+                            </button>
+                        </div>
+                    </div>
+                    <footer>
+                        <span>Total</span>
+                        <span>R$ 1000</span>
+                    </footer>
+                </div>
+                <button id="finalizar-compra-btn">Finalizar Compra</button>
+
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        // Evento de clique a cada item da navbar
+        document.querySelectorAll('.navbar nav ul li').forEach(item => {
+            item.addEventListener('click', () => {
+                const url = item.getAttribute('data-url');
+                if (url) {
+                    if (url === 'index.html') {
+                        window.location.href = url;
+                    } 
+                }
+            });
+        });
+
+        // Evento de clique para o botão Finalizar Compra
+        const finalizarCompraBtn = document.getElementById('finalizar-compra-btn');
+        if (finalizarCompraBtn) {
+            finalizarCompraBtn.addEventListener('click', () => {
+                window.location.href = 'pagamento.html';
+            });
+        }
+
+    </script>
+
+</body>
+<body>
+    <!-- Código existente -->
+
+    <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="/styles/cadastro.css" />
+</head>
+<body>
+    <div class="navbar">
+        <div class="header-inner-content">
+            <h1 class="logo">BLUE<span>STORE</span></h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Cadastro de Usuário</h2>
+        <form id="cadastroForm">
+            <label for="nome">Nome completo:</label><br>
+            <input type="text" id="nome" name="nome" required><br>
+        
+            <label for="email">E-mail:</label><br>
+            <input type="email" id="email" name="email" required><br>
+        
+            <label for="senha">Senha:</label><br>
+            <input type="password" id="senha" name="senha" required><br><br>
+        
+            <input type="submit" value="Cadastrar">
+        </form>
+        <div id="cadastroSucesso" style="display: none;">
+            <p>Cadastro realizado com sucesso!</p>
+            <p>Você será redirecionado para a página de login.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('cadastroForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Previne o comportamento padrão de submit
+
+            // Simula um processo assíncrono (substitua por sua lógica real de cadastro)
+            setTimeout(function() {
+                // Mostra a mensagem de sucesso
+                document.getElementById('cadastroForm').style.display = 'none';
+                document.getElementById('cadastroSucesso').style.display = 'block';
+
+                // Redireciona para a página de login após 3 segundos
+                setTimeout(function() {
+                    window.location.href = 'Login.html';
+                }, 3000); // 3000 milissegundos = 3 segundos
+            }, 1000); // 1000 milissegundos = 1 segundo (tempo simulado de cadastro)
+        });
+    </script>
+</body>
+</html>
